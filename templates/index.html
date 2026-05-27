@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Career Path Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #1abc9c;
+            border-radius: 5px;
+        }
+        .stream-name {
+            font-size: 24px;
+            color: #16a085;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Career Path Recommender</h1>
+    <p style="text-align:center;">Enter your details out of 100 to get a prediction.</p>
+    
+    <div class="form-group">
+        <label>Overall Matric Percentage (0-100):</label>
+        <input type="number" id="percentage" value="80" min="34" max="100">
+    </div>
+
+    <h2>Your Interests (0-100)</h2>
+    <div class="form-group">
+        <label>Medical Interest:</label>
+        <input type="number" id="med_int" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Engineering Interest:</label>
+        <input type="number" id="eng_int" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Computer Science Interest:</label>
+        <input type="number" id="cs_int" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Arts/Humanities Interest:</label>
+        <input type="number" id="arts_int" value="50" min="0" max="100">
+    </div>
+
+    <h2>Your Subject Strengths (0-100)</h2>
+    <div class="form-group">
+        <label>Biology Strength:</label>
+        <input type="number" id="bio_str" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Math Strength:</label>
+        <input type="number" id="math_str" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Physics Strength:</label>
+        <input type="number" id="phy_str" value="50" min="0" max="100">
+    </div>
+    <div class="form-group">
+        <label>Computer Strength:</label>
+        <input type="number" id="comp_str" value="50" min="0" max="100">
+    </div>
+
+    <button onclick="getPrediction()">Predict My Career Path</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="stream-name" id="streamName"></div>
+        <div id="explanation"></div>
+        <div id="accuracy" style="margin-top: 15px; font-size: 14px; font-weight: bold; color: #7f8c8d;"></div>
+    </div>
+</div>
+
+<script>
+    async function getPrediction() {
+        try {
+            const data = {
+                percentage: parseInt(document.getElementById('percentage').value),
+                medical_interest: parseInt(document.getElementById('med_int').value),
+                engineering_interest: parseInt(document.getElementById('eng_int').value),
+                cs_interest: parseInt(document.getElementById('cs_int').value),
+                arts_interest: parseInt(document.getElementById('arts_int').value),
+                biology_strength: parseInt(document.getElementById('bio_str').value),
+                math_strength: parseInt(document.getElementById('math_str').value),
+                physics_strength: parseInt(document.getElementById('phy_str').value),
+                computer_strength: parseInt(document.getElementById('comp_str').value)
+            };
+
+            // Client-side validation
+            for (let key in data) {
+                if (isNaN(data[key]) || data[key] < 0) {
+                    alert("Please enter valid non-negative numbers for all fields.");
+                    return;
+                }
+            }
+            if (data.percentage <= 33) {
+                alert("Percentage must be above 33%.");
+                return;
+            }
+
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            
+            document.getElementById('resultBox').style.display = 'block';
+            
+            if (response.ok) {
+                document.getElementById('streamName').innerText = "Recommended: " + result.recommended_stream + " (Confidence: " + result.score + "%)";
+                document.getElementById('explanation').innerText = result.explanation;
+                document.getElementById('accuracy').innerText = "🤖 Model Accuracy: " + result.model_accuracy + "%";
+            } else {
+                document.getElementById('streamName').innerText = "Error";
+                document.getElementById('explanation').innerText = result.error || "Unknown server error";
+                document.getElementById('accuracy').innerText = "";
+            }
+        } catch (error) {
+            console.error("Prediction error:", error);
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('streamName').innerText = "Network Error";
+            document.getElementById('explanation').innerText = "Could not connect to the server. Please ensure the backend is running on port 5001.";
+            document.getElementById('accuracy').innerText = "";
+        }
+    }
+</script>
+
+</body>
+</html>

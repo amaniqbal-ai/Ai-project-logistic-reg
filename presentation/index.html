@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Recommendation System - A to Z Processing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <section class="slide active" id="slide-1">
+            <div class="glass-panel">
+                <h1 class="gradient-text">A to Z Processing</h1>
+                <h2>AI Career Recommendation System</h2>
+                <p>An end-to-end overview of the PathFinder architecture, from data to deployment.</p>
+                <div class="hint">Press <span class="key">&rarr;</span> or click Next to begin</div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Problem Statement -->
+        <section class="slide" id="slide-2">
+            <div class="glass-panel">
+                <h2 class="gradient-text">1. The Problem Statement</h2>
+                <p><strong>What:</strong> Intermediate students often lack guidance when choosing their career paths.</p>
+                <p><strong>Why:</strong> Traditional counseling doesn't scale and often ignores multidimensional data like subject strengths and personal interests.</p>
+                <p><strong>Goal:</strong> Build an intelligent, data-driven recommendation engine using multi-faceted AI models.</p>
+            </div>
+        </section>
+
+        <!-- Slide 3: Data Processing -->
+        <section class="slide" id="slide-3">
+            <div class="glass-panel">
+                <h2 class="gradient-text">2. Data Processing & Generation</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>What We Use</h3>
+                        <ul>
+                            <li><strong>Python & Pandas:</strong> Synthetic data generation.</li>
+                            <li><strong>Features:</strong> Matriculation marks, subject strengths, personal interests.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Why We Use It</h3>
+                        <ul>
+                            <li><strong>Scarcity:</strong> Real data is heavily protected (privacy laws).</li>
+                            <li><strong>Control:</strong> We can explicitly map features to target labels (e.g., High Math -> Engineering).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Supervised Learning -->
+        <section class="slide" id="slide-4">
+            <div class="glass-panel">
+                <h2 class="gradient-text">3. Supervised Learning Models</h2>
+                <p>Mapping structured student profiles to known career outcomes.</p>
+                <div class="model-list">
+                    <div class="model-item">
+                        <strong>Linear/Logistic Regression:</strong> 
+                        <span>Baseline models to understand the linear correlation between marks and specific fields.</span>
+                    </div>
+                    <div class="model-item">
+                        <strong>K-Nearest Neighbors (KNN):</strong> 
+                        <span>Matches a student to the "closest" past successful students based on their profile.</span>
+                    </div>
+                    <div class="model-item">
+                        <strong>Artificial Neural Networks (ANN):</strong> 
+                        <span>Captures complex, non-linear relationships across diverse data points (marks + interests).</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Advanced Algorithms -->
+        <section class="slide" id="slide-5">
+            <div class="glass-panel">
+                <h2 class="gradient-text">4. Search & Optimization</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>A* Search Algorithm</h3>
+                        <p><strong>What:</strong> Pathfinding algorithm.</p>
+                        <p><strong>Why:</strong> Used to generate the optimal "Study Roadmap" from the student's current state to their desired career state, minimizing time/effort.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Genetic Algorithms</h3>
+                        <p><strong>What:</strong> Evolutionary optimization.</p>
+                        <p><strong>Why:</strong> Used for creating personalized study planners, mutating schedules to find the optimal balance of subjects over weeks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Flow / Architecture -->
+        <section class="slide" id="slide-6">
+            <div class="glass-panel">
+                <h2 class="gradient-text">5. Application Architecture Flow</h2>
+                <div class="flowchart">
+                    <div class="step">1. Flutter App (UI)</div>
+                    <div class="arrow">&darr; <small>User Input</small></div>
+                    <div class="step">2. Python Flask/FastAPI Backend</div>
+                    <div class="arrow">&darr; <small>Data Preprocessing</small></div>
+                    <div class="step">3. ML Models (Inference)</div>
+                    <div class="arrow">&darr; <small>JSON Response</small></div>
+                    <div class="step">4. Flutter App (Display Map/Plan)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Conclusion -->
+        <section class="slide" id="slide-7">
+            <div class="glass-panel">
+                <h2 class="gradient-text">Conclusion</h2>
+                <p>By chaining these A to Z processes—from raw data synthesis to deep learning inference and finally mobile UI—we create an ecosystem that guides students precisely.</p>
+                <h3>Thank You</h3>
+                <p>Ready for deployment & user testing.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" disabled>&larr; Prev</button>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <button id="nextBtn" class="nav-btn">Next &rarr;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
